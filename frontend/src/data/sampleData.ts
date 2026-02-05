@@ -1,0 +1,205 @@
+import type { AppState, OfficialEvent } from "./types"
+
+export const CURRENT_USER = "Hawk"
+
+export const officialEvents: OfficialEvent[] = [
+  {
+    id: "off_1",
+    title: "Dinner at new PX - Brigade UMT",
+    tag: "Community",
+    when: "Wed 18:30",
+    where: "New PX food court",
+    details: "Brigade UMT-hosted dinner. Come eat, connect, and check in with one another.",
+    accent: "blue",
+  },
+  {
+    id: "off_2",
+    title: "K-ETC / On-post Job Fair",
+    tag: "On-base",
+    when: "Fri 10:00–14:00",
+    where: "Downtown Plaza",
+    details: "Meet employers, bring a resume, and learn about positions on post.",
+    accent: "green",
+  },
+  {
+    id: "off_3",
+    title: "Osan Air Show Day Trip",
+    tag: "Trip",
+    when: "Sat 08:00",
+    where: "Pickup: Main PX",
+    details: "Sign-ups open. Limited seats. ID required.",
+    accent: "purple",
+  },
+  {
+    id: "off_4",
+    title: "Off-base Safety Brief",
+    tag: "Must Know",
+    when: "Sun 17:00",
+    where: "Bldg 6400 Auditorium",
+    details: "Quick refresher on curfew, travel, and local hot-spots.",
+    accent: "orange",
+  },
+]
+
+export const initialState: AppState = {
+  profile: {
+    nickname: CURRENT_USER,
+    age: 24,
+    bio: "New to Humphreys — down for food runs, soccer, and Seoul weekends.",
+  },
+  events: [
+    {
+      id: "evt_hongdae",
+      eventName: "UMT-led BSRT Meetup",
+      title: "Small group + discussion + dinner",
+      when: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString(),
+      location: "Chapel Center (main lobby)",
+      howToGetThere:
+        "Meet at the Chapel Center lobby at 18:15. We’ll walk over together after the intro.",
+      details:
+        "UMT-led BSRT-style meetup: quick check-in, discussion, then a food run. Keep it respectful and look out for each other.",
+      maxPeople: 8,
+      attendingNow: 5,
+      createdBy: "Riv",
+    },
+    {
+      id: "evt_soccer",
+      eventName: "Saturday Soccer",
+      title: "Pickup game (all skill levels)",
+      when: new Date(Date.now() + 1000 * 60 * 60 * 24 * 3).toISOString(),
+      location: "Humphreys Field #3",
+      howToGetThere: "Walk from barracks area; meet by the bleachers.",
+      details: "Bring water. We’ll do teams of 6–8 depending on turnout.",
+      maxPeople: 16,
+      attendingNow: 9,
+      createdBy: "Parky",
+    },
+    {
+      id: "evt_bbq",
+      eventName: "Family BBQ @ Anjeong-ri",
+      title: "Food + games (kids welcome)",
+      when: new Date(Date.now() + 1000 * 60 * 60 * 24 * 5).toISOString(),
+      location: "Anjeong-ri Rodeo Street",
+      howToGetThere: "Walk out the walk-in gate; 10–15 min.",
+      details: "We’ll grab samgyeopsal and then dessert. RSVP so we can reserve.",
+      maxPeople: 10,
+      attendingNow: 4,
+      createdBy: "Tomo",
+    },
+  ],
+  rides: [
+    {
+      id: "ride_1",
+      from: "Camp Humphreys Walk-In Gate",
+      to: "Pyeongtaek Station",
+      departAt: new Date(Date.now() + 1000 * 60 * 45).toISOString(),
+      seatsTotal: 3,
+      seatsTaken: 1,
+      postedBy: "Juno",
+      notes: "Splitting taxi fare. Light luggage only.",
+      requests: [
+        {
+          id: "req_1",
+          requester: "Kimi",
+          message: "If you still have space, I can meet you at the gate in 5.",
+          ts: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
+          status: "accepted",
+        },
+      ],
+    },
+    {
+      id: "ride_2",
+      from: "Main PX",
+      to: "Seoul Station",
+      departAt: new Date(Date.now() + 1000 * 60 * 60 * 5).toISOString(),
+      seatsTotal: 4,
+      seatsTaken: 0,
+      postedBy: CURRENT_USER,
+      notes: "Heading up for dinner plans. Happy to drop at a Line 1 stop.",
+      requests: [
+        {
+          id: "req_2",
+          requester: "Nova",
+          message: "Hey! If you have room, can I join? I can meet at the PX entrance.",
+          ts: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
+          status: "pending",
+        },
+      ],
+    },
+    {
+      id: "ride_3",
+      from: "Barracks Area",
+      to: "Incheon Airport (T1)",
+      departAt: new Date(Date.now() + 1000 * 60 * 60 * 24).toISOString(),
+      seatsTotal: 3,
+      seatsTaken: 0,
+      postedBy: "Dax",
+      notes: "Early flight. Please be on time. Share your luggage size.",
+      requests: [],
+    },
+  ],
+  chats: [
+    {
+      id: "chat_hongdae",
+      kind: "event",
+      referenceId: "evt_hongdae",
+      title: "UMT-led BSRT Meetup",
+      members: ["Riv", "Kimi", "Choi", "Allen", CURRENT_USER],
+      messages: [
+        {
+          id: "m1",
+          sender: "Riv",
+          text: "Plan: meet at the Chapel Center lobby at 18:15. Quick intro + small group, then we’ll head out for dinner.",
+          ts: new Date(Date.now() - 1000 * 60 * 60 * 8).toISOString(),
+        },
+        {
+          id: "m2",
+          sender: "Choi",
+          text: "If anyone’s new, we can walk over together. Battle buddy up for the food run.",
+          ts: new Date(Date.now() - 1000 * 60 * 60 * 7.5).toISOString(),
+        },
+        {
+          id: "m3",
+          sender: "Allen",
+          text: "I can reserve a table nearby if we get a headcount by 18:00.",
+          ts: new Date(Date.now() - 1000 * 60 * 60 * 7.25).toISOString(),
+        },
+        {
+          id: "m4",
+          sender: "Kimi",
+          text: "I’ll bring extra water and we can set a check-in time before heading out.",
+          ts: new Date(Date.now() - 1000 * 60 * 60 * 7).toISOString(),
+        },
+        {
+          id: "m5",
+          sender: CURRENT_USER,
+          text: "I’m in. I’ll be there around 18:10.",
+          ts: new Date(Date.now() - 1000 * 60 * 55).toISOString(),
+        },
+      ],
+    },
+  ],
+  notifications: [
+    {
+      id: "n1",
+      title: "Reminder: Dinner at new PX (Brigade UMT)",
+      body: "New PX food court • 18:30",
+      ts: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
+      unread: true,
+    },
+    {
+      id: "n2",
+      title: "New rideshare posted",
+      body: "Main PX → Seoul Station",
+      ts: new Date(Date.now() - 1000 * 60 * 70).toISOString(),
+      unread: true,
+    },
+    {
+      id: "n3",
+      title: "Event updated",
+      body: "Saturday Soccer: new meetup spot",
+      ts: new Date(Date.now() - 1000 * 60 * 220).toISOString(),
+      unread: false,
+    },
+  ],
+}
